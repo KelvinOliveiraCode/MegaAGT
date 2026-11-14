@@ -72,14 +72,14 @@ flowchart LR
 
 ## Stack
 
-- **Frontend**: vanilla JavaScript, no framework and no build step (`dist/app.js`, `dist/styles.css`, `dist/index.html`); `@tauri-apps/api` vendored in `dist/tauri-api/`.
-- **Backend**: Rust with Tauri v2 — `src-tauri/src/main.rs` (commands and SSE event loop) and `src-tauri/src/api.rs` (HTTP client). Dependencies: `reqwest`, `tokio`, `serde`, `serde_json`, `futures-util`, `anyhow`, `base64`.
-- **Runtime**: WebView2 on Windows 10/11.
-- **Communication**: HTTP Basic + SSE against the local OpenCode service.
+- Frontend: vanilla JavaScript, no framework and no build step (`dist/app.js`, `dist/styles.css`, `dist/index.html`); `@tauri-apps/api` vendored in `dist/tauri-api/`.
+- Backend: Rust with Tauri v2, `src-tauri/src/main.rs` (commands and SSE event loop) and `src-tauri/src/api.rs` (HTTP client). Dependencies: `reqwest`, `tokio`, `serde`, `serde_json`, `futures-util`, `anyhow`, `base64`.
+- Runtime: WebView2 on Windows 10/11.
+- Communication: HTTP Basic + SSE against the local OpenCode service.
 
 ## Repository structure
 
-```
+```text
 MegaAGT/
 ├── dist/                     # vanilla JS frontend (app.js, styles.css, index.html)
 │   └── tauri-api/            # vendored @tauri-apps/api
@@ -121,7 +121,7 @@ Build:
 npx tauri build
 ```
 
-The executable is written to `src-tauri\target\release\megaagt.exe`. To copy it to the desktop, close the app first — the `.exe` is locked while running:
+The executable is written to `src-tauri\target\release\megaagt.exe`. To copy it to the desktop, close the app first, the `.exe` is locked while running:
 
 ```powershell
 Copy-Item src-tauri\target\release\megaagt.exe "$env:USERPROFILE\Desktop\MegaAGT.exe" -Force
@@ -135,15 +135,15 @@ There is no automated test suite in the repository. Verification is manual: `npx
 
 ## Technical decisions and trade-offs
 
-- **Vanilla JS frontend, no framework**: no build step; the whole app is three files that open in any editor.
-- **Rust only as an HTTP bridge**: the entire presentation is JS and testable without recompiling; the most complex Rust command opens a folder.
-- **Sorting on the client**: the API rejects `order` together with `cursor` (`InvalidCursorError`).
-- **Actions only in the menu**: a header with six buttons becomes a wall.
-- **Effort is the model variant**: that is how OpenCode models reasoning; there is no separate endpoint.
-- **`rundll32` for external links**: avoids pulling the `shell-open` dependency tree.
-- **Clip mask instead of a gradient**: an overlay always covers text; the mask sits in the empty padding.
-- **Clickable folders with an explicit scanner**: pure regex errs both ways (cuts paths with spaces and swallows the neighbouring sentence).
-- **SSE without timeout**: the server closes idle connections after about five seconds; fast reconnects are normal behaviour.
+- Vanilla JS frontend, no framework: no build step; the whole app is three files that open in any editor.
+- Rust only as an HTTP bridge: the entire presentation is JS and testable without recompiling; the most complex Rust command opens a folder.
+- Sorting on the client: the API rejects `order` together with `cursor` (`InvalidCursorError`).
+- Actions only in the menu: a header with six buttons becomes a wall.
+- Effort is the model variant: that is how OpenCode models reasoning; there is no separate endpoint.
+- `rundll32` for external links: avoids pulling the `shell-open` dependency tree.
+- Clip mask instead of a gradient: an overlay always covers text; the mask sits in the empty padding.
+- Clickable folders with an explicit scanner: pure regex errs both ways (cuts paths with spaces and swallows the neighbouring sentence).
+- SSE without timeout: the server closes idle connections after about five seconds; fast reconnects are normal behaviour.
 
 ## Known limitations and roadmap
 
